@@ -9,12 +9,11 @@ class Profile extends Model
 {
     use HasFactory;
     protected $fillable = [
+        'image',
         'name',
         'title',
-        'about_text',
-        'location',
+        'username',
         'email',
-        'phone',
-        'avatar',
+        'phone_number'
     ];
 }

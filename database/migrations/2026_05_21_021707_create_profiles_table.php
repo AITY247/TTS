@@ -13,13 +13,12 @@ return new class extends Migration
     {
         Schema::create('profiles', function (Blueprint $table) {
             $table->id();
+            $table->string('image')->nullable();
             $table->string('name');
-            $table->string('title'); // Untuk "Informatics Engineering Student"
-            $table->text('about_text'); // Untuk paragraf "Hello! My name is..."
-            $table->string('location'); // Untuk "Salatiga, Central Java"
-            $table->string('email'); // Untuk email di kontak info
-            $table->string('phone'); // Untuk nomor HP di kontak info
-            $table->string('avatar')->nullable(); // Untuk foto profil kamu
+            $table->string('title'); // e.g: Informatics Engineering Student
+            $table->string('username');
+            $table->string('email');
+            $table->string('phone_number');
             $table->timestamps();
         });
     }
