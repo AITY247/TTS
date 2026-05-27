@@ -10,10 +10,14 @@ class Profile extends Model
     use HasFactory;
     protected $fillable = [
         'image',
+        'background_images',
         'name',
         'title',
         'username',
         'email',
         'phone_number'
+    ];
+    protected $casts = [
+        'background_images' => 'array',
     ];
 }

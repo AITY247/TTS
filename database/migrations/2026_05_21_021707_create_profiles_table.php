@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('profiles', function (Blueprint $table) {
             $table->id();
             $table->string('image')->nullable();
+            $table->string('background_images')->nullable();
             $table->string('name');
             $table->string('title'); // e.g: Informatics Engineering Student
             $table->string('username');
