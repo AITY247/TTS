@@ -6,13 +6,13 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <title>Portfolio - {{ $profile->name ?? 'My Portfolio' }}</title>
+    <title>{{ $profile->name }}</title>
   </head>
   <body class="mt-4">
 
     <nav class="navbar fixed-top navbar-expand-lg navbar-dark bg-dark">
     <div class="container">
-    <a class="navbar-brand" href="#">{{ $profile->name ?? 'My Portfolio' }}</a>
+    <a class="navbar-brand" href="#">{{ $profile->name }}</a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
@@ -58,19 +58,19 @@
             src="{{ $profile && $profile->image ? asset('storage/'.$profile->image) : asset('img/Ardis.jpeg') }}" 
             alt="Profile" style="width: 250px; height: 250px; object-fit: cover;">
         
-        <h1 class="display-2 fw-bold" style="letter-spacing: 2px;">{{ $profile->name ?? 'Default Name' }}</h1>
+        <h1 class="display-2 fw-bold" style="letter-spacing: 2px;">{{ $profile->name }}</h1>
         
-        <p class="fs-3 fw-light mb-2">{{ $profile->title ?? 'Default Title' }}</p>
+        <p class="fs-3 fw-light mb-2">{{ $profile->title }}</p>
 
         <div class="d-flex justify-content-center flex-wrap gap-3 mb-4 opacity-75">
-            <span class="fs-5 fw-light">@ {{ $profile->username ?? 'username' }}</span>
+            <span class="fs-5 fw-light">{{ $profile->username }}</span>
             <span class="fs-5 fw-light">|</span>
-            <span class="fs-5 fw-light">{{ $profile->email ?? 'email@example.com' }}</span>
+            <span class="fs-5 fw-light">{{ $profile->email }}</span>
             <span class="fs-5 fw-light">|</span>
-            <span class="fs-5 fw-light">{{ $profile->phone_number ?? '+62 xxx' }}</span>
+            <span class="fs-5 fw-light">{{ $profile->phone_number }}</span>
         </div>
         
-        <a href="#About" class="btn btn-outline-light btn-lg rounded-pill px-4 shadow">See My Work</a>
+        <a href="#Portofolio" class="btn btn-outline-light btn-lg rounded-pill px-4 shadow">See My Work</a>
     </div>
     
 </section>

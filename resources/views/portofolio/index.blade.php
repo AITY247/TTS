@@ -2,14 +2,14 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Edit Profile</title>
+    <title>Edit portofolio</title>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        .profile-header { height: 200px; border-radius: 15px 15px 0 0; overflow: hidden; background-color: #343a40; }
+        .portofolio-header { height: 200px; border-radius: 15px 15px 0 0; overflow: hidden; background-color: #343a40; }
         .carousel-item img { height: 200px; width: 100%; object-fit: cover; filter: brightness(0.7); }
-        .profile-img-container { margin-top: -75px; text-align: center; position: relative; z-index: 2; }
-        .profile-img { width: 150px; height: 150px; border-radius: 50%; border: 5px solid white; object-fit: cover; background: #eee; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .portofolio-img-container { margin-top: -75px; text-align: center; position: relative; z-index: 2; }
+        .portofolio-img { width: 150px; height: 150px; border-radius: 50%; border: 5px solid white; object-fit: cover; background: #eee; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
         .card { border: none; border-radius: 15px; }
         .btn-update { background-color: #1a1a1a; color: white; width: 100%; border-radius: 10px; padding: 12px; }
     </style>
@@ -31,17 +31,17 @@
 
                 <div class="card shadow">
                     
-                    <div class="profile-header position-relative">
-                        @if($profile && !empty($profile->background_images))
+                    <div class="portofolio-header position-relative">
+                        @if($portofolio && !empty($portofolio->background_images))
                             <div id="bgCarousel" class="carousel slide carousel-fade h-100" data-bs-ride="carousel">
                                 <div class="carousel-inner h-100">
-                                    @foreach($profile->background_images as $index => $bg)
+                                    @foreach($portofolio->background_images as $index => $bg)
                                         <div class="carousel-item h-100 {{ $index == 0 ? 'active' : '' }}">
                                             <img src="{{ asset('storage/'.$bg) }}" class="d-block w-100 h-100" alt="Background">
                                         </div>
                                     @endforeach
                                 </div>
-                                @if(count($profile->background_images) > 1)
+                                @if(count($portofolio->background_images) > 1)
                                     <button class="carousel-control-prev" type="button" data-bs-target="#bgCarousel" data-bs-slide="prev">
                                         <span class="carousel-control-prev-icon"></span>
                                     </button>
@@ -57,12 +57,12 @@
                         @endif
                     </div>
                     
-                    <form action="{{ $profile ? route('profiles.update', $profile->id) : route('profiles.store') }}" method="POST" enctype="multipart/form-data">
+                    <form action="{{ $portofolio ? route('portofolios.update', $portofolio->id) : route('portofolios.store') }}" method="POST" enctype="multipart/form-data">
                         @csrf
-                        @if($profile) @method('PUT') @endif
+                        @if($portofolio) @method('PUT') @endif
 
-                        <div class="profile-img-container">
-                            <img src="{{ $profile && $profile->image ? asset('storage/'.$profile->image) : 'https://via.placeholder.com/150' }}" class="profile-img">
+                        <div class="portofolio-img-container">
+                            <img src="{{ $portofolio && $portofolio->image ? asset('storage/'.$portofolio->image) : 'https://via.placeholder.com/150' }}" class="portofolio-img">
                             <div class="mt-2">
                                 <label for="image" style="cursor: pointer;" class="text-primary fw-bold">Ganti Foto Profil</label>
                                 <input type="file" name="image" id="image" class="d-none" accept="image/*">
@@ -78,27 +78,27 @@
 
                             <div class="mb-3">
                                 <label class="form-label text-muted small fw-bold">Full Name</label>
-                                <input type="text" name="name" class="form-control" value="{{ old('name', $profile->name ?? '') }}">
+                                <input type="text" name="name" class="form-control" value="{{ old('name', $portofolio->name ?? '') }}">
                             </div>
 
                             <div class="mb-3">
                                 <label class="form-label text-muted small fw-bold">Job Title / Headline</label>
-                                <input type="text" name="title" class="form-control" value="{{ old('title', $profile->title ?? '') }}">
+                                <input type="text" name="title" class="form-control" value="{{ old('title', $portofolio->title ?? '') }}">
                             </div>
 
                             <div class="mb-3">
                                 <label class="form-label text-muted small fw-bold">Username</label>
-                                <input type="text" name="username" class="form-control" value="{{ old('username', $profile->username ?? '') }}">
+                                <input type="text" name="username" class="form-control" value="{{ old('username', $portofolio->username ?? '') }}">
                             </div>
 
                             <div class="mb-3">
                                 <label class="form-label text-muted small fw-bold">Email Id</label>
-                                <input type="email" name="email" class="form-control" value="{{ old('email', $profile->email ?? '') }}">
+                                <input type="email" name="email" class="form-control" value="{{ old('email', $portofolio->email ?? '') }}">
                             </div>
 
                             <div class="mb-4">
                                 <label class="form-label text-muted small fw-bold">Phone Number</label>
-                                <input type="text" name="phone_number" class="form-control" value="{{ old('phone_number', $profile->phone_number ?? '') }}">
+                                <input type="text" name="phone_number" class="form-control" value="{{ old('phone_number', $portofolio->phone_number ?? '') }}">
                             </div>
 
                             <button type="submit" class="btn btn-update mb-3">Simpan Profil & Carousel</button>
