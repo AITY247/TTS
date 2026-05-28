@@ -6,18 +6,21 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <title>{{ $profile->name }}</title>
+    <title>{{ $portofolio->name }}</title>
   </head>
   <body class="mt-4">
 
-    <nav class="navbar fixed-top navbar-expand-lg navbar-dark bg-dark">
-    <div class="container">
-    <a class="navbar-brand" href="#">{{ $profile->name }}</a>
+<!-- NAVBAR -->
+<nav class="navbar fixed-top navbar-expand-lg navbar-dark bg-dark shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">{{ $portofolio->name }}</a>
+    
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
+    
     <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
         <li class="nav-item">
           <a class="nav-link active" aria-current="page" href="#Home">Home</a>
         </li>
@@ -31,18 +34,23 @@
           <a class="nav-link" href="#Contact">Contact-me</a>
         </li>
       </ul>
+      
+      <div class="d-flex mt-2 mt-lg-0">
+        <a href="{{ url('/login') }}" target="_blank" class="btn btn-outline-light px-4 rounded-pill">
+          Admin Panel
+        </a>
+      </div>
     </div>
-    </div>
+    
   </div>
 </nav>
-
 
 <section id="Home" class="position-relative overflow-hidden" style="height: 100vh;">
     
     <div id="carouselExampleCaptions" class="carousel slide carousel-fade" data-bs-ride="carousel" style="height: 100%;">
         <div class="carousel-inner" style="height: 100%;">
-            @if($profile && !empty($profile->background_images))
-                @foreach($profile->background_images as $index => $bg)
+            @if($portofolio && !empty($portofolio->background_images))
+                @foreach($portofolio->background_images as $index => $bg)
                     <div class="carousel-item {{ $index == 0 ? 'active' : '' }}" style="height: 100%;">
                         <img class="d-block w-100" src="{{ asset('storage/'.$bg) }}" style="object-fit: cover; height: 100vh; filter: brightness(40%);" alt="Background">
                     </div>
@@ -55,22 +63,22 @@
 
     <div class="position-absolute top-50 start-50 translate-middle text-center w-100 text-white" style="z-index: 10;">
         <img class="rounded-circle img-thumbnail mb-4 shadow-lg border-0" 
-            src="{{ $profile && $profile->image ? asset('storage/'.$profile->image) : asset('img/Ardis.jpeg') }}" 
-            alt="Profile" style="width: 250px; height: 250px; object-fit: cover;">
+            src="{{ $portofolio && $portofolio->image ? asset('storage/'.$portofolio->image) : asset('img/Ardis.jpeg') }}" 
+            alt="portofolio" style="width: 250px; height: 250px; object-fit: cover;">
         
-        <h1 class="display-2 fw-bold" style="letter-spacing: 2px;">{{ $profile->name }}</h1>
+        <h1 class="display-2 fw-bold" style="letter-spacing: 2px;">{{ $portofolio->name }}</h1>
         
-        <p class="fs-3 fw-light mb-2">{{ $profile->title }}</p>
+        <p class="fs-3 fw-light mb-2">{{ $portofolio->title }}</p>
 
         <div class="d-flex justify-content-center flex-wrap gap-3 mb-4 opacity-75">
-            <span class="fs-5 fw-light">{{ $profile->username }}</span>
+            <span class="fs-5 fw-light">{{ $portofolio->username }}</span>
             <span class="fs-5 fw-light">|</span>
-            <span class="fs-5 fw-light">{{ $profile->email }}</span>
+            <span class="fs-5 fw-light">{{ $portofolio->email }}</span>
             <span class="fs-5 fw-light">|</span>
-            <span class="fs-5 fw-light">{{ $profile->phone_number }}</span>
+            <span class="fs-5 fw-light">{{ $portofolio->phone_number }}</span>
         </div>
         
-        <a href="#Portofolio" class="btn btn-outline-light btn-lg rounded-pill px-4 shadow">See My Work</a>
+        <a href="#Porto" class="btn btn-outline-light btn-lg rounded-pill px-4 shadow">See My Work</a>
     </div>
     
 </section>
@@ -108,7 +116,7 @@
     </div>
 </section>
 
-<section id="Portofolio" class="Portofolio bg-light mt-4 pt-5 pb-5">
+<section id="Porto" class="Porto bg-light mt-4 pt-5 pb-5">
     <div class="container">
         <div class="row mb-4">
             <div class="col text-center">
@@ -173,14 +181,14 @@
                         <div class="mb-3">
                             <h6 class="fw-semibold mb-1">📧 Email</h6>
                             <p class="text-muted mb-0">
-                                {{ $profile->email ?? 'email@example.com' }}
+                                {{ $portofolio->email ?? 'email@example.com' }}
                             </p>
                         </div>
 
                         <div class="mb-3">
                             <h6 class="fw-semibold mb-1">📱 Phone</h6>
                             <p class="text-muted mb-0">
-                                {{ $profile->phone_number ?? '+62 xxx-xxxx-xxxx' }}
+                                {{ $portofolio->phone_number ?? '+62 xxx-xxxx-xxxx' }}
                             </p>
                         </div>
 
@@ -233,7 +241,7 @@
     <div class="container">
         <div class="row">
             <div class="col text-center">
-                <p>Copyright &copy; {{ date('Y') }} {{ $profile->name ?? 'Ardis' }}. All Rights Reserved.</p>
+                <p>Copyright &copy; {{ date('Y') }} {{ $portofolio->name ?? 'Ardis' }}. All Rights Reserved.</p>
             </div>
         </div>
     </div>

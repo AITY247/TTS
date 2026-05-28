@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\About;
-use App\Models\Profile;
+use App\Models\Portofolio;
 use App\Models\Project;
 use App\Models\Skill;
 use Illuminate\Http\Request;
@@ -15,15 +15,15 @@ class MainController extends Controller
      */
     public function index()
     {
-        // Mengambil data pertama untuk Profile dan About
-        $profile = Profile::first();
+        // Mengambil data pertama untuk Portofolio dan About
+        $portofolio = Portofolio::first();
         $about = About::first();
         
         // Mengambil semua data untuk Skill dan Project
         $skills = Skill::all();
         $projects = Project::all();
 
-        return view('index', compact('profile', 'about', 'skills', 'projects'));
+        return view('index', compact('portofolio', 'about', 'skills', 'projects'));
     }
     /**
      * Show the form for creating a new resource.
