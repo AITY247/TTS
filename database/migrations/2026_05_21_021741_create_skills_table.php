@@ -13,12 +13,11 @@ return new class extends Migration
     {
         Schema::create('skills', function (Blueprint $table) {
             $table->id();
-            $table->string('title');
-            $table->string('description');
+            $table->string('title'); // misal: Laravel
+            $table->string('description'); // keterangan skill
             $table->timestamps();
         });
     }
-
     /**
      * Reverse the migrations.
      */

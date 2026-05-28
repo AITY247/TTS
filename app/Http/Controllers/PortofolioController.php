@@ -73,7 +73,6 @@ class PortofolioController extends Controller
         }
 
         $portofolio->update($validated);
-        // Pastikan nama route di bawah ini sesuai dengan di web.php
         return redirect()->route('portofolio.index')->with('success', 'Profil berhasil diperbarui');
     }
 }

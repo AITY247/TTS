@@ -10,7 +10,7 @@
             
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg mb-6">
                 <div class="p-6 text-gray-900 text-lg">
-                    👋 Selamat datang, <strong>{{ Auth::user()->name }}</strong>! Anda berhasil login ke Admin Panel.
+                    👋 Selamat datang, <strong>{{ Auth::user()->name }}</strong>!
                 </div>
             </div>
 
@@ -46,6 +46,15 @@
                     </div>
                     <span class="font-bold text-gray-800 text-lg">Kelola Portofolio</span>
                     <span class="text-sm text-gray-500 mt-1 text-center">Tambah/Edit Karya (Projects)</span>
+                </a>
+                <a href="{{ route('messages.index') }}" class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6 flex flex-col items-center hover:bg-gray-50 transition">
+                    <div class="bg-green-100 p-4 rounded-full mb-4">
+                        <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <span class="font-bold text-gray-800 text-lg">Kotak Masuk</span>
+                    <span class="text-sm text-gray-500 text-center">Lihat pesan dari pengunjung</span>
                 </a>
 
             </div>

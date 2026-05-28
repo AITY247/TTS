@@ -202,28 +202,37 @@
                     </div>
                 </div>
             </div>
-
             <div class="col-lg-6">
                 <div class="card border-0 shadow-sm rounded-4 h-100">
                     <div class="card-body p-4 p-lg-5">
                         <h4 class="fw-bold mb-4">Send a Message</h4>
-                        <form>
-                            <div class="mb-3">
-                                <label for="nama" class="form-label">Full Name</label>
-                                <input type="text" class="form-control rounded-3"
-                                    id="nama" placeholder="Enter your full name">
+
+                        @if(session('success_message'))
+                            <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+                                <strong>Terima kasih!</strong> {{ session('success_message') }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>
-                            <div class="mb-3">
-                                <label for="telp" class="form-label">Phone Number</label>
-                                <input type="text" class="form-control rounded-3"
-                                    id="telp" placeholder="Enter your phone number">
+                        @endif
+
+                        <form action="{{ route('messages.store') }}" method="POST">
+                            @csrf <div class="mb-3">
+                                <label for="name" class="form-label">Full Name</label>
+                                <input type="text" class="form-control rounded-3 @error('name') is-invalid @enderror" 
+                                    name="name" id="name" placeholder="Enter your full name" value="{{ old('name') }}" required>
                             </div>
+
                             <div class="mb-3">
-                                <label for="pesan" class="form-label">Message</label>
-                                <textarea class="form-control rounded-3"
-                                    id="pesan" rows="4"
-                                    placeholder="Write your message here..."></textarea>
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <input type="text" class="form-control rounded-3 @error('phone') is-invalid @enderror" 
+                                    name="phone" id="phone" placeholder="Enter your phone number" value="{{ old('phone') }}" required>
                             </div>
+
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Message</label>
+                                <textarea class="form-control rounded-3 @error('message') is-invalid @enderror" 
+                                    name="message" id="message" rows="4" placeholder="Write your message here..." required>{{ old('message') }}</textarea>
+                            </div>
+
                             <div class="d-grid mt-4">
                                 <button type="submit" class="btn btn-primary btn-lg rounded-3">
                                     Send Message

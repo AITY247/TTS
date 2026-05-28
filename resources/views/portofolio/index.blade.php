@@ -102,7 +102,7 @@
                             </div>
 
                             <button type="submit" class="btn btn-update mb-3">Simpan Profil & Carousel</button>
-                            <a href="{{ url('/') }}" class="btn btn-outline-secondary w-100">Kembali ke Dashboard</a>
+                            <a href="{{ url('/dashboard') }}" class="btn btn-outline-secondary w-100">Kembali</a>
                         </div>
                     </form>
                 </div>

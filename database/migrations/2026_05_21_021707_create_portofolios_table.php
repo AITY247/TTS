@@ -13,11 +13,11 @@ return new class extends Migration
     {
         Schema::create('portofolios', function (Blueprint $table) {
             $table->id();
-            $table->string('image')->nullable();
-            $table->string('background_images')->nullable();
+            $table->string('image')->nullable(); //foto bulatya untuk bagian header
+            $table->string('background_images')->nullable(); //foto untuk bagian background
             $table->string('name');
-            $table->string('title'); // e.g: Informatics Engineering Student
-            $table->string('username');
+            $table->string('title'); //tulisan Software Engineer
+            $table->string('username'); //tulisan panggilan
             $table->string('email');
             $table->string('phone_number');
             $table->timestamps();
