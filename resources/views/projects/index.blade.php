@@ -62,6 +62,7 @@
 
             </div>
         </div>
+        <a href="{{ url('/dashboard') }}" class="btn btn-secondary mb-3 mt-3">kembali</a>
     </div>
 </body>
 </html>

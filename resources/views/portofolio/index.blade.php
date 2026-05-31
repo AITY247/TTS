@@ -101,7 +101,7 @@
                                 <input type="text" name="phone_number" class="form-control" value="{{ old('phone_number', $portofolio->phone_number ?? '') }}">
                             </div>
 
-                            <button type="submit" class="btn btn-update mb-3">Simpan Profil & Carousel</button>
+                            <button type="submit" class="btn btn-primary w-100 mb-3">Simpan Profil & Carousel</button>
                             <a href="{{ url('/dashboard') }}" class="btn btn-outline-secondary w-100">Kembali</a>
                         </div>
                     </form>

@@ -1,54 +1,76 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Kotak Masuk Pesan') }}
-        </h2>
-    </x-slot>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kotak Masuk Pesan</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <h2 class="mb-4">Kotak Masuk Pesan</h2>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900">
-                    <div class="overflow-x-auto">
-                        <table class="min-w-full bg-white border border-gray-200">
-                            <thead class="bg-gray-50">
+        @if(session('success'))
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped text-center align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th width="15%">Waktu</th>
+                                <th width="20%">Pengirim</th>
+                                <th width="15%">Kontak</th>
+                                <th>Pesan</th>
+                                <th width="10%">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse($messages as $msg)
                                 <tr>
-                                    <th class="px-6 py-3 border-b text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Waktu</th>
-                                    <th class="px-6 py-3 border-b text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Pengirim</th>
-                                    <th class="px-6 py-3 border-b text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Kontak</th>
-                                    <th class="px-6 py-3 border-b text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Pesan</th>
-                                    <th class="px-6 py-3 border-b text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Aksi</th>
+                                    <td>{{ $msg->created_at->format('d/m/Y H:i') }}</td>
+                                    <td class="fw-bold">{{ $msg->name }}</td>
+                                    <td>{{ $msg->phone }}</td>
+                                        <td class="text-start">{{ $msg->message }}</td>
+                                        <td>
+                                            <div class="d-flex justify-content-center gap-2">
+                                                
+                                                <a href="https://wa.me/{{ $msg->phone }}" target="_blank" class="btn btn-success btn-sm">
+                                                    Balas
+                                                </a>
+
+                                                <form action="{{ route('messages.destroy', $msg) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus pesan ini?')">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
+                                                </form>
+
+                                            </div>
+                                        </td>
                                 </tr>
-                            </thead>
-                            <tbody class="divide-y divide-gray-200">
-                                @forelse($messages as $msg)
+                            @empty
                                 <tr>
-                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $msg->created_at->format('d/m/Y H:i') }}</td>
-                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{{ $msg->name }}</td>
-                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $msg->phone }}</td>
-                                    <td class="px-6 py-4 text-sm text-gray-500">{{ $msg->message }}</td>
-                                    <td class="px-6 py-4 whitespace-nowrap text-center text-sm">
-                                        <form action="{{ route('messages.destroy', $msg) }}" method="POST" onsubmit="return confirm('Hapus pesan ini?')">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="text-red-600 hover:text-red-900">Hapus</button>
-                                        </form>
-                                    </td>
+                                    <td colspan="5" class="text-muted py-4">Belum ada pesan masuk.</td>
                                 </tr>
-                                @empty
-                                <tr>
-                                    <td colspan="5" class="px-6 py-10 text-center text-gray-500">Belum ada pesan masuk.</td>
-                                </tr>
-                                @endforelse
-                            </tbody>
-                        </table>
-                    </div>
-                    
-                    <div class="mt-4">
-                        {{ $messages->links() }}
-                    </div>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-3">
+                    {{ $messages->links('pagination::bootstrap-5') }}
                 </div>
             </div>
         </div>
+
+        <a href="{{ url('/dashboard') }}" class="btn btn-secondary mb-3 mt-4">Kembali</a>
     </div>
-</x-app-layout>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

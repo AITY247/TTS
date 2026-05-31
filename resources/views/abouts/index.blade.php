@@ -49,7 +49,7 @@
                             
                             <hr class="mt-4">
                             <div class="d-flex justify-content-end gap-2">
-                                <a href="{{ url('/') }}" class="btn btn-secondary">Kembali</a>
+                                <a href="{{ url('/dashboard') }}" class="btn btn-secondary">Kembali</a>
                                 <button type="submit" class="btn btn-primary px-4">{{ $about ? 'Update Data' : 'Simpan Data' }}</button>
                             </div>
                         </div>

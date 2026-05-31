@@ -28,7 +28,7 @@
           <a class="nav-link" href="#About">About me</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="#Portofolio">Portofolio</a>
+          <a class="nav-link" href="#Porto">Portofolio</a>
         </li>
         <li class="nav-item">
           <a class="nav-link" href="#Contact">Contact-me</a>
@@ -45,8 +45,8 @@
   </div>
 </nav>
 
+<!-- Home Section -->
 <section id="Home" class="position-relative overflow-hidden" style="height: 100vh;">
-    
     <div id="carouselExampleCaptions" class="carousel slide carousel-fade" data-bs-ride="carousel" style="height: 100%;">
         <div class="carousel-inner" style="height: 100%;">
             @if($portofolio && !empty($portofolio->background_images))
@@ -83,7 +83,7 @@
     
 </section>
 
-
+<!-- About Section -->
 <section id="About" class="about py-5 bg-light">
     <div class="container">
         <div class="row align-items-center g-5 pt-5 pb-5">
@@ -116,6 +116,7 @@
     </div>
 </section>
 
+<!-- Portofolio Section -->
 <section id="Porto" class="Porto bg-light mt-4 pt-5 pb-5">
     <div class="container">
         <div class="row mb-4">
@@ -128,7 +129,7 @@
             @forelse($projects as $project)
                 <div class="col">
                     <div class="card h-100 shadow-sm border-0">
-                        <img class="card-img-top" src="{{ asset('storage/'.$project->image) }}" alt="{{ $project->title }}" style="height: 200px; object-fit: cover;">
+                        <img class="card-img-top" src="{{ asset('storage/'.$project->image) }}" alt="{{ $project->title }}" style="height: 250px; object-fit: contain;">
                         <div class="card-body text-center">
                             <h5 class="card-title fw-bold">{{ $project->title }}</h5>
                             <p class="card-text text-muted small">{{ $project->description }}</p>
@@ -144,6 +145,7 @@
     </div>
 </section>
 
+<!-- Contact Section -->
 <section id="Contact" class="contact py-5 bg-white">
     <div class="container">
         <div class="row mb-5">
@@ -224,7 +226,7 @@
                             <div class="mb-3">
                                 <label for="phone" class="form-label">Phone Number</label>
                                 <input type="text" class="form-control rounded-3 @error('phone') is-invalid @enderror" 
-                                    name="phone" id="phone" placeholder="Enter your phone number" value="{{ old('phone') }}" required>
+                                    name="phone" id="phone" placeholder="628xxxxxxxxxx" value="{{ old('phone') }}" required>
                             </div>
 
                             <div class="mb-3">
@@ -246,11 +248,13 @@
     </div>
 </section>
 
+
+<!-- Footer -->
 <footer class="bg-dark text-white pt-4 pb-2">  
     <div class="container">
         <div class="row">
             <div class="col text-center">
-                <p>Copyright &copy; {{ date('Y') }} {{ $portofolio->name ?? 'Ardis' }}. All Rights Reserved.</p>
+                <p>Copyright &copy; {{ date('Y') }} {{ $portofolio->name}}. All Rights Reserved.</p>
             </div>
         </div>
     </div>
