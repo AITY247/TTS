@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
     <title>{{ $portofolio->name }}</title>
   </head>
@@ -84,7 +85,7 @@
 </section>
 
 <!-- About Section -->
-<section id="About" class="about py-5 bg-light">
+<section id="About" class="about py-5 bg-light"  data-aos="fade-right" data-aos-duration="500">
     <div class="container">
         <div class="row align-items-center g-5 pt-5 pb-5">
             <div class="col-lg-5">
@@ -127,7 +128,7 @@
 
         <div class="row row-cols-1 row-cols-md-3 g-4">
             @forelse($projects as $project)
-                <div class="col">
+                <div class="col" data-aos="fade-up" data-aos-duration="1000">
                     <div class="card h-100 shadow-sm border-0">
                         <img class="card-img-top" src="{{ asset('storage/'.$project->image) }}" alt="{{ $project->title }}" style="height: 250px; object-fit: contain;">
                         <div class="card-body text-center">
@@ -261,5 +262,9 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init();
+</script>
 </body>
 </html>

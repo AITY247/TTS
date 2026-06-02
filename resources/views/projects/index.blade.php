@@ -8,6 +8,7 @@
 </head>
 <body class="bg-light">
     <div class="container mt-5">
+        
         <h2 class="mb-4">Kelola Project (Portofolio)</h2>
 
         @if(session('success'))
@@ -15,7 +16,9 @@
         @endif
 
         <a href="{{ route('projects.create') }}" class="btn btn-primary mb-3">+ Tambah Project</a>
-
+                <div class="mt-3">
+                    {{ $projects->links() }}
+                </div>
         <div class="card shadow-sm">
             <div class="card-body">
                 <table class="table table-bordered table-striped text-center align-middle">
@@ -62,7 +65,7 @@
 
             </div>
         </div>
-        <a href="{{ url('/dashboard') }}" class="btn btn-secondary mb-3 mt-3">kembali</a>
+        <a href="{{ url('/dashboard') }}" class="btn btn-secondary mb-3 mt-3">Kembali</a>
     </div>
 </body>
 </html>
