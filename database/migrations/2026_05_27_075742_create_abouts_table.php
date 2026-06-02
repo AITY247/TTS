@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('abouts', function (Blueprint $table) {
             $table->id();
-            $table->string('image')->nullable(); // Untuk foto diri (seperti gambar mas memegang mic)
-            $table->text('description');         // Untuk teks panjang / paragraf about
+            $table->string('image')->nullable(); 
+            $table->text('description');  
             $table->timestamps();
         });
     }
